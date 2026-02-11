@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffebf0;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 450px;
+            position: relative;
+        }
+
+        h1 { color: #ff4d6d; font-size: 2.2rem; transition: 0.5s; }
+        h2 { color: #d81b60; font-size: 1.4rem; margin-top: 15px; display: none; line-height: 1.4; }
+
+        .gif-container { height: 250px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; }
+        img { border-radius: 20px; max-height: 250px; width: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            min-height: 100px;
+            position: relative;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+            z-index: 100;
+        }
+
+        #noBtn {
+            background-color: #bdc3c7;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative; 
+            transition: all 0.2s ease;
+            z-index: 99;
+            touch-action: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: float 3s linear infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/04/Cute-and-Quiet-Background-Music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="gif-container">
+            <img id="mainGif" src="https://i.imgur.com/4NGORcM.gif" alt="Cute Valentine Cat">
+        </div>
+
+        <h1 id="question">Will you be my Valentine? 🐾</h1>
+        <h2 id="details">Feb 14 at our house in cabanatuan 7pm, see yah! ❤️</h2>
+
+        <div class="buttons" id="buttonGroup">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="dance(this)" onclick="dance(this)">No</button>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 1;
+        const music = document.getElementById('bgMusic');
+
+        function dance(btn) {
+            music.play().catch(() => {});
+            
+            // NEW SAD CAT IMAGE WHEN SHE DODGES
+            document.getElementById('mainGif').src = "https://i.imgur.com/suVmyf8.gif";
+
+            btn.style.position = 'absolute';
+
+            const maxX = window.innerWidth - btn.offsetWidth - 50;
+            const maxY = window.innerHeight - btn.offsetHeight - 50;
+            
+            const newX = Math.floor(Math.random() * maxX);
+            const newY = Math.floor(Math.random() * maxY);
+
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
+
+            yesSize += 0.35;
+            document.getElementById('yesBtn').style.transform = `scale(${yesSize})`;
+        }
+
+        function celebrate() {
+            music.play();
+            document.getElementById('question').innerText = "YAY! I'm so happy! 🥰";
+            document.getElementById('details').style.display = 'block';
+            
+            // Celebration uses your Imgur link
+            document.getElementById('mainGif').src = "https://i.imgur.com/4NGORcM.gif";
+            
+            document.getElementById('buttonGroup').style.display = 'none';
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
